@@ -1,0 +1,1 @@
+export const HERO_INTRO_DELAY_SECONDS = 1.2;

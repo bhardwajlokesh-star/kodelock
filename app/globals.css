@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #f8f5f1; /* page background */
+  --ink: #262a34; /* primary text, dark sections, headings */
+  --ink-deep: #1b1e26; /* deepest sections / footer */
+  --white: #ffffff; /* cards / raised surfaces */
+
+  --amber: #efa23d; /* THE accent - CTAs, highlights, key numbers */
+  --amber-hover: #d98a22;
+  --amber-soft: #fbe5c9; /* tints, badges, soft fills, glow */
+
+  --slate-50: #f6f7f9;
+  --slate-100: #eceef1;
+  --slate-200: #dcdfe5;
+  --slate-300: #bfc4ce;
+  --slate-400: #8b93a1;
+  --slate-500: #646c7c;
+  --slate-600: #4a515f;
+  --slate-700: #373c48;
+  --slate-900: #262a34;
+  --muted: #5b6270; /* secondary/body text */
+  --border: #e7e2db; /* warm hairline borders on cream */
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    /* kill Tailwind's default blue ring globally — amber only */
+    --tw-ring-color: #efa23d;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-poppins), system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--amber-soft);
+    color: var(--ink);
+  }
+
+  /* Warm, on-brand focus ring */
+  :focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1240px] px-6 md:px-8;
+  }
+
+  .eyebrow {
+    font-family: var(--font-jetbrains), monospace;
+    @apply text-[11px] font-medium uppercase tracking-[0.22em] text-amber;
+  }
+
+  .mono {
+    font-family: var(--font-jetbrains), monospace;
+  }
+
+  /* Edge fade mask for marquees */
+  .edge-mask {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  /* Hide native scrollbar on horizontal carousels while keeping scroll/swipe */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .glass-dark {
+    background: rgba(38, 42, 52, 0.55);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* Respect reduced motion fully: kill transforms/animations, keep content visible */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
