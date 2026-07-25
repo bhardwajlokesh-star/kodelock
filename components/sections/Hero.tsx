@@ -285,16 +285,32 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE, delay: 0.7 }}
-            className="mt-6 max-w-xl text-lg leading-relaxed text-muted"
+            className="mt-6 max-w-xl text-lg font-medium leading-relaxed text-ink/80"
           >
             Kodelock connects vetted professionals with leading U.S. companies —
             from sourcing to signed offer.
           </motion.p>
 
+          {/* Fuller positioning statement — the lead paragraph stays short and
+              punchy, this carries the detail for readers who want it. */}
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: EASE, delay: 0.78 }}
+            className="mt-4 max-w-xl leading-relaxed text-muted"
+          >
+            Step into the U.S. tech market with a team that does placements for
+            a living. We read your profile honestly, match it against the roles
+            that are hiring and sponsoring right now, and close the gaps before
+            you apply — whether you&apos;re starting out or aiming higher. From
+            the first consultation to the signed offer, you get one team that
+            stays with the process.
+          </motion.p>
+
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE, delay: 0.78 }}
+            transition={{ duration: 0.6, ease: EASE, delay: 0.9 }}
             className="mt-7 w-full max-w-xl rounded-3xl border border-white/70 bg-white/64 p-4 shadow-soft backdrop-blur-xl"
           >
             <div className="flex items-center justify-between gap-3">
@@ -352,7 +368,7 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ type: "spring", stiffness: 150, damping: 15, delay: 0.85 }}
+            transition={{ type: "spring", stiffness: 150, damping: 15, delay: 0.98 }}
             className="mt-9 flex flex-wrap items-center gap-4"
           >
             <MagneticButton href="#contact" variant="primary">
@@ -366,7 +382,7 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 1 }}
+            transition={{ duration: 0.7, delay: 1.12 }}
             className="mono mt-9 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-slate-600"
           >
             <span>
