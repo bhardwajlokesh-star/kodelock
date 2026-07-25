@@ -15,15 +15,13 @@ import { HERO_INTRO_DELAY_SECONDS } from "@/lib/intro";
 
 // No "Home" entry by design — the logo is home. Hash links are prefixed
 // with "/" so they resolve from any route, not just the homepage.
-// TODO: Insights points at the homepage success stories until a dedicated
-// insights index page exists.
 const links = [
   { label: "Services", href: "/#services" },
   { label: "About Us", href: "/about" },
   { label: "Career", href: "/career" },
   { label: "Contact", href: "/contact" },
   { label: "Refer & Earn", href: "/refer-earn" },
-  { label: "Insights", href: "/#success" },
+  { label: "Insights", href: "/insights" },
 ];
 
 export default function Navbar({ dark = false }: { dark?: boolean }) {

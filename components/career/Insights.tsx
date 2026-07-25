@@ -58,14 +58,24 @@ export default function Insights() {
               Reading that <span className="text-amber">moves careers.</span>
             </h2>
           </div>
-          <p data-insights-head className="max-w-xs text-muted">
-            Straight answers on visas, hiring cycles, and the U.S. tech market —
-            from the people doing the placements.
-          </p>
+          <div data-insights-head className="flex max-w-xs flex-col gap-4">
+            <p className="text-muted">
+              Straight answers on visas, hiring cycles, and the U.S. tech market —
+              from the people doing the placements.
+            </p>
+            <Link
+              href="/insights"
+              className="group inline-flex w-fit items-center gap-2 text-sm font-semibold text-ink"
+            >
+              All {posts.length} insights
+              <ArrowUpRight className="h-4 w-4 text-amber transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </div>
         </div>
 
+        {/* Latest four here — the full archive lives on /insights. */}
         <div data-post-grid className="grid gap-6 md:grid-cols-2 md:gap-8">
-          {posts.map((post) => (
+          {posts.slice(0, 4).map((post) => (
             <Link
               key={post.slug}
               href={`/insights/${post.slug}`}

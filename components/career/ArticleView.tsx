@@ -25,7 +25,7 @@ export default function ArticleView({ post }: { post: Post }) {
         >
           <motion.div variants={fadeUp}>
             <Link
-              href="/career#roles"
+              href="/insights"
               className="group inline-flex items-center gap-2 text-sm font-semibold text-ink/60 transition-colors hover:text-ink"
             >
               <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
