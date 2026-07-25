@@ -52,6 +52,83 @@ const roleTracks = [
       match: "96%",
     },
   },
+  {
+    label: "Cybersecurity",
+    metric: "11 security openings",
+    candidate: {
+      initials: "IV",
+      name: "Ishaan V.",
+      role: "Cybersecurity Analyst",
+      skills: ["SIEM", "Splunk", "IAM", "Threat Intel"],
+      match: "95%",
+    },
+  },
+  {
+    label: "SAP",
+    metric: "8 SAP mandates",
+    candidate: {
+      initials: "NP",
+      name: "Neel P.",
+      role: "SAP Analyst",
+      skills: ["S/4HANA", "SAP FICO", "ABAP", "MM"],
+      match: "93%",
+    },
+  },
+  {
+    label: "Bio-Medical",
+    metric: "7 device-maker roles",
+    candidate: {
+      initials: "RD",
+      name: "Riya D.",
+      role: "Bio-Medical Engineer",
+      skills: ["ISO 13485", "21 CFR", "Device QA", "R&D"],
+      match: "92%",
+    },
+  },
+  {
+    label: "Electrical",
+    metric: "10 hardware openings",
+    candidate: {
+      initials: "AT",
+      name: "Arjun T.",
+      role: "Electrical Engineer",
+      skills: ["Power Systems", "PLC", "AutoCAD", "MATLAB"],
+      match: "94%",
+    },
+  },
+  {
+    label: "Mining",
+    metric: "5 site openings",
+    candidate: {
+      initials: "DR",
+      name: "Devansh R.",
+      role: "Mining Engineer",
+      skills: ["Geotech", "Surpac", "Blast Design", "HSE"],
+      match: "91%",
+    },
+  },
+  {
+    label: "Automobile",
+    metric: "6 OEM shortlists",
+    candidate: {
+      initials: "SM",
+      name: "Sahil M.",
+      role: "Automobile Engineer",
+      skills: ["CATIA", "GD&T", "Powertrain", "ANSYS"],
+      match: "93%",
+    },
+  },
+  {
+    label: "Aerospace",
+    metric: "9 program matches",
+    candidate: {
+      initials: "TN",
+      name: "Tara N.",
+      role: "Aerospace Engineer",
+      skills: ["CFD", "Siemens NX", "AS9100", "Avionics"],
+      match: "96%",
+    },
+  },
 ];
 
 export default function Hero() {
@@ -218,43 +295,51 @@ export default function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE, delay: 0.78 }}
-            className="mt-7 w-full max-w-xl rounded-3xl border border-white/70 bg-white/64 p-3 shadow-soft backdrop-blur-xl"
+            className="mt-7 w-full max-w-xl rounded-3xl border border-white/70 bg-white/64 p-4 shadow-soft backdrop-blur-xl"
           >
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div>
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
                 <p className="mono text-[11px] uppercase tracking-[0.18em] text-slate-500">
                   Explore role tracks
                 </p>
-                <p className="mt-1 text-sm font-semibold text-ink">
+                <p className="mt-1 truncate text-sm font-semibold text-ink">
                   {activeTrack.candidate.role}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {roleTracks.map((track) => {
-                  const selected = track.label === activeTrack.label;
-
-                  return (
-                    <button
-                      key={track.label}
-                      type="button"
-                      aria-pressed={selected}
-                      onClick={() => setActiveTrack(track)}
-                      className={`rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 ${
-                        selected
-                          ? "bg-ink text-cream shadow-raised"
-                          : "bg-white/70 text-ink/70 hover:bg-amber-soft hover:text-ink"
-                      }`}
-                    >
-                      {track.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600">
-              <span className="rounded-full bg-amber-soft px-3 py-1 text-ink">
+              <span className="shrink-0 rounded-full bg-amber-soft px-3 py-1 text-xs font-semibold text-ink">
                 {activeTrack.candidate.match} profile match
               </span>
+            </div>
+
+            {/* Ten tracks, so the pills stay compact and wrap into a tidy
+                block instead of fighting the label for one row. */}
+            <div
+              role="group"
+              aria-label="Role tracks"
+              className="mt-3.5 flex flex-wrap gap-1.5"
+            >
+              {roleTracks.map((track) => {
+                const selected = track.label === activeTrack.label;
+
+                return (
+                  <button
+                    key={track.label}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setActiveTrack(track)}
+                    className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-all duration-300 ${
+                      selected
+                        ? "bg-ink text-cream shadow-raised"
+                        : "bg-white/70 text-ink/70 hover:bg-amber-soft hover:text-ink"
+                    }`}
+                  >
+                    {track.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-3.5 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600">
               <span className="rounded-full bg-white/70 px-3 py-1">
                 {activeTrack.metric}
               </span>

@@ -9,15 +9,25 @@ import {
   useSpring,
   type Variants,
 } from "framer-motion";
-import { MapPin, ArrowRight, ArrowLeft, Wallet } from "lucide-react";
+import {
+  MapPin,
+  ArrowRight,
+  ArrowLeft,
+  Wallet,
+  Briefcase,
+  BadgeCheck,
+  Sparkles,
+} from "lucide-react";
 import { EASE, fadeUp, blurFadeUp, staggerParent } from "@/lib/motion";
 import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 
 type Placement = {
   name: string;
+  role: string;
   status: string;
-  location: string;
   offer: string;
+  perk?: string; // sign-on bonus / visa sponsorship, when part of the offer
+  location?: string; // only where we can state it
   company: string; // display name in the brand panel
   logo: string; // slug in /Images/companies/logos, or an absolute path
   tint: string; // brand accent used for the panel glow
@@ -25,7 +35,106 @@ type Placement = {
 
 const placements: Placement[] = [
   {
+    name: "Vikram Kanjani",
+    role: "Cloud DevOps Engineer",
+    status: "Placed at Google",
+    offer: "$210K",
+    perk: "$10K sign-on bonus",
+    company: "Google",
+    logo: "/Images/companies/logos/google.png",
+    tint: "#4285f4",
+  },
+  {
+    name: "Haider Parvez",
+    role: "Supply Chain Analyst",
+    status: "Placed at TriMark",
+    offer: "$250K",
+    company: "TriMark",
+    logo: "/Images/companies/logos/trimark.svg",
+    tint: "#c8102e",
+  },
+  {
+    name: "Sireesha Thota",
+    role: "Software Engineer",
+    status: "Placed at Amazon",
+    offer: "$180K",
+    perk: "Visa sponsorship",
+    company: "Amazon",
+    logo: "/Images/companies/logos/amazon.png",
+    tint: "#ff9900",
+  },
+  {
+    name: "Nandani Yelmela",
+    role: "Financial Analyst",
+    status: "Placed at State Street",
+    offer: "$172K",
+    perk: "$15K sign-on bonus",
+    company: "State Street",
+    logo: "/Images/companies/logos/state-street.svg",
+    tint: "#00306b",
+  },
+  {
+    name: "Jemish Ahir",
+    role: "Supply Chain Specialist",
+    status: "Placed at Breg",
+    offer: "$160K",
+    perk: "Visa sponsorship",
+    company: "Breg",
+    logo: "/Images/companies/logos/breg.png",
+    tint: "#0072ce",
+  },
+  {
+    name: "Narasinga Lokesh Cherukuri",
+    role: "Cloud Engineer",
+    status: "Placed at Unlock Health",
+    offer: "$160K",
+    perk: "Visa sponsorship",
+    company: "Unlock Health",
+    logo: "/Images/companies/logos/unlock-health.png",
+    tint: "#00a3ad",
+  },
+  {
+    name: "Laxmi Kumar Rachamalla",
+    role: "Senior Financial Analyst",
+    status: "Placed at Humana",
+    offer: "$150K",
+    perk: "Visa sponsorship",
+    company: "Humana",
+    logo: "/Images/companies/logos/humana.png",
+    tint: "#78be20",
+  },
+  {
+    name: "Shyamsundar Yathirajam",
+    role: "Data Scientist",
+    status: "Placed at Intuit",
+    offer: "$140K",
+    company: "Intuit",
+    logo: "/Images/companies/logos/intuit.svg",
+    tint: "#365ebf",
+  },
+  {
+    name: "Shubham Sharma",
+    role: "Software Engineer",
+    status: "Received offer letter from Amazon",
+    offer: "$130K",
+    perk: "Visa sponsorship",
+    company: "Amazon",
+    logo: "/Images/companies/logos/amazon.png",
+    tint: "#ff9900",
+  },
+  {
+    name: "Jahnavi Gupta",
+    role: "Software Engineer",
+    status: "Placed at Infosys",
+    offer: "$98K",
+    perk: "Visa sponsorship",
+    company: "Infosys",
+    logo: "/Images/companies/logos/infosys.png",
+    tint: "#007cc3",
+  },
+  {
     name: "Aarav Menon",
+    role: "Senior Frontend Engineer",
     status: "Received offer letter from Google",
     location: "California",
     offer: "$168k",
@@ -35,6 +144,7 @@ const placements: Placement[] = [
   },
   {
     name: "Priya Sharma",
+    role: "Data Engineer",
     status: "Final round scheduled at Amazon",
     location: "Washington",
     offer: "Negotiation",
@@ -44,6 +154,7 @@ const placements: Placement[] = [
   },
   {
     name: "Rohan Iyer",
+    role: "Cloud Solutions Engineer",
     status: "Signed offer with Microsoft",
     location: "Texas",
     offer: "$152k",
@@ -53,6 +164,7 @@ const placements: Placement[] = [
   },
   {
     name: "Sneha Patil",
+    role: "iOS Engineer",
     status: "Offer accepted at Apple",
     location: "California",
     offer: "$181k",
@@ -62,6 +174,7 @@ const placements: Placement[] = [
   },
   {
     name: "Neha Kapoor",
+    role: "Product Analyst",
     status: "Onsite loop cleared at PayPal",
     location: "New York",
     offer: "$139k",
@@ -71,6 +184,7 @@ const placements: Placement[] = [
   },
   {
     name: "Karthik Reddy",
+    role: "Risk Analyst",
     status: "Team match in progress at Goldman Sachs",
     location: "New Jersey",
     offer: "$174k",
@@ -80,6 +194,7 @@ const placements: Placement[] = [
   },
   {
     name: "Aditi Rao",
+    role: "Data Scientist",
     status: "Received offer from Netflix",
     location: "California",
     offer: "$196k",
@@ -89,6 +204,7 @@ const placements: Placement[] = [
   },
   {
     name: "Manish Gupta",
+    role: "Supply Chain Analyst",
     status: "Background check cleared at Walmart",
     location: "Arkansas",
     offer: "$128k",
@@ -111,7 +227,7 @@ function BrandLogo({ p }: { p: Placement }) {
         unoptimized
         className="h-12 w-12 object-contain"
       />
-      <span className="text-[26px] font-bold leading-none tracking-tight text-ink/80">
+      <span className="whitespace-nowrap text-[26px] font-bold leading-none tracking-tight text-ink/80">
         {p.company}
       </span>
     </div>
@@ -228,19 +344,34 @@ function PlacementCard({ p, reduced }: { p: Placement; reduced: boolean }) {
             <span className="text-[13px] text-ink/45">Recently Updated</span>
           </motion.div>
 
+          {/* Two lines are always reserved for the name so cards with long
+              names keep the same height as the rest of the rail. */}
           <motion.h3
             variants={blurFadeUp}
-            className="mt-6 text-3xl font-bold tracking-[-0.01em] text-ink"
+            className="mt-6 line-clamp-2 min-h-[2.2em] text-[26px] font-bold leading-[1.1] tracking-[-0.01em] text-ink"
           >
             {p.name}
           </motion.h3>
-          <motion.p variants={fadeUp} className="mt-2 text-[15px] text-ink/70">
+          <motion.p
+            variants={fadeUp}
+            className="mt-2 flex items-center gap-1.5 text-[15px] font-semibold text-ink/85"
+          >
+            <Briefcase className="h-4 w-4 shrink-0 text-amber" strokeWidth={2.2} />
+            <span className="min-w-0 truncate">{p.role}</span>
+          </motion.p>
+          <motion.p variants={fadeUp} className="mt-1 text-sm text-ink/55">
             {p.status}
           </motion.p>
 
           <motion.div variants={staggerParent(0.08)} className="mt-5 flex flex-wrap gap-2.5">
-            <Chip icon={MapPin} label={p.location} />
             <Chip icon={Wallet} label={p.offer} />
+            {p.perk && (
+              <Chip
+                icon={p.perk.includes("sponsorship") ? BadgeCheck : Sparkles}
+                label={p.perk}
+              />
+            )}
+            {p.location && <Chip icon={MapPin} label={p.location} />}
           </motion.div>
         </div>
 

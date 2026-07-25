@@ -14,29 +14,32 @@ import {
 } from "framer-motion";
 
 // Companies our candidates were placed at. Icon marks live in
-// /Images/companies/logos; each chip pairs the mark with the name so
-// brands of any logo size read consistently.
+// /Images/companies/logos (file name incl. extension); each chip pairs the
+// mark with the name so brands of any logo size read consistently.
 const companies = [
-  { name: "Netflix", logo: "netflix" },
-  { name: "Google", logo: "google" },
-  { name: "Amazon", logo: "amazon" },
-  { name: "Apple", logo: "apple" },
-  { name: "Meta", logo: "meta" },
-  { name: "TikTok", logo: "tiktok" },
-  { name: "PayPal", logo: "paypal" },
-  { name: "Microsoft", logo: "microsoft" },
-  { name: "Accenture", logo: "accenture" },
-  { name: "Breg", logo: "breg" },
-  { name: "Tiger Analytics", logo: "tiger-analytics" },
-  { name: "Humana", logo: "humana" },
-  { name: "Goldman Sachs", logo: "goldman-sachs" },
-  { name: "Infosys", logo: "infosys" },
-  { name: "TCS", logo: "tcs" },
-  { name: "Walmart", logo: "walmart" },
-  { name: "WEX", logo: "wex" },
-  { name: "Vital Edge Technologies", logo: "vital-edge" },
-  { name: "Unlock Health", logo: "unlock-health" },
-  { name: "Sallie Mae", logo: "sallie-mae" },
+  { name: "Netflix", logo: "netflix.png" },
+  { name: "Google", logo: "google.png" },
+  { name: "Amazon", logo: "amazon.png" },
+  { name: "Apple", logo: "apple.png" },
+  { name: "Meta", logo: "meta.png" },
+  { name: "TikTok", logo: "tiktok.png" },
+  { name: "PayPal", logo: "paypal.png" },
+  { name: "Microsoft", logo: "microsoft.png" },
+  { name: "Intuit", logo: "intuit.svg" },
+  { name: "State Street", logo: "state-street.svg" },
+  { name: "Accenture", logo: "accenture.png" },
+  { name: "Breg", logo: "breg.png" },
+  { name: "Tiger Analytics", logo: "tiger-analytics.png" },
+  { name: "Humana", logo: "humana.png" },
+  { name: "Goldman Sachs", logo: "goldman-sachs.png" },
+  { name: "Infosys", logo: "infosys.png" },
+  { name: "TCS", logo: "tcs.png" },
+  { name: "TriMark", logo: "trimark.svg" },
+  { name: "Walmart", logo: "walmart.png" },
+  { name: "WEX", logo: "wex.png" },
+  { name: "Vital Edge Technologies", logo: "vital-edge.png" },
+  { name: "Unlock Health", logo: "unlock-health.png" },
+  { name: "Sallie Mae", logo: "sallie-mae.png" },
 ];
 
 // the whole run is rendered twice so a -50% translate wraps seamlessly
@@ -99,7 +102,7 @@ export default function Marquee() {
                   className="flex shrink-0 items-center gap-3 rounded-full border border-hairline bg-white px-6 py-3 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-amber/50 hover:shadow-card"
                 >
                   <Image
-                    src={`/Images/companies/logos/${c.logo}.png`}
+                    src={`/Images/companies/logos/${c.logo}`}
                     alt=""
                     width={64}
                     height={64}
