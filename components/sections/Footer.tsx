@@ -1,18 +1,35 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Linkedin, Twitter, Mail, Instagram } from "lucide-react";
 
+// `href: "#"` entries are still placeholders awaiting a destination.
 const columns = [
   {
     title: "Services",
-    links: ["Career coaching", "Résumé rebranding", "Interview prep", "Offer & onboarding"],
+    links: [
+      { label: "Career coaching", href: "/services#strategic-planning" },
+      { label: "Résumé rebranding", href: "/services#resume-rebranding" },
+      { label: "Interview prep", href: "/services#interview-prep" },
+      { label: "Offer & onboarding", href: "/services#offer-onboarding" },
+    ],
   },
   {
     title: "Company",
-    links: ["About", "Services", "Success stories", "Contact"],
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Services", href: "/services" },
+      { label: "Insights", href: "/insights" },
+      { label: "Contact", href: "/contact" },
+    ],
   },
   {
     title: "Connect",
-    links: ["Book a consultation", "Contact", "Careers", "FAQ"],
+    links: [
+      { label: "Book a consultation", href: "/#contact" },
+      { label: "Refer & Earn", href: "/refer-earn" },
+      { label: "Careers", href: "/career" },
+      { label: "Success stories", href: "/#success" },
+    ],
   },
 ];
 
@@ -69,13 +86,13 @@ export default function Footer() {
                 </h3>
                 <ul className="space-y-3">
                   {col.links.map((link) => (
-                    <li key={link}>
-                      <a
-                        href="#"
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
                         className="text-sm text-cream/80 transition-colors duration-200 hover:text-amber"
                       >
-                        {link}
-                      </a>
+                        {link.label}
+                      </Link>
                     </li>
                   ))}
                 </ul>

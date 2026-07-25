@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   FileText,
@@ -60,12 +61,21 @@ export default function Bento() {
   return (
     <section className="relative py-24 md:py-32">
       <div className="container-x">
-        <div className="mb-12 max-w-2xl md:mb-16">
-          <span className="eyebrow">What we do</span>
-          <h2 className="mt-3 text-4xl font-bold tracking-[-0.02em] text-ink sm:text-5xl md:text-6xl">
-            Everything it takes to{" "}
-            <span className="text-amber">move a career forward.</span>
-          </h2>
+        <div className="mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <span className="eyebrow">What we do</span>
+            <h2 className="mt-3 text-4xl font-bold tracking-[-0.02em] text-ink sm:text-5xl md:text-6xl">
+              Everything it takes to{" "}
+              <span className="text-amber">move a career forward.</span>
+            </h2>
+          </div>
+          <Link
+            href="/services"
+            className="group inline-flex w-fit shrink-0 items-center gap-2 text-sm font-semibold text-ink"
+          >
+            Explore all services
+            <ArrowUpRight className="h-4 w-4 text-amber transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </Link>
         </div>
 
         <motion.div

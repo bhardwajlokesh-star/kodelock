@@ -16,7 +16,7 @@ import { HERO_INTRO_DELAY_SECONDS } from "@/lib/intro";
 // No "Home" entry by design — the logo is home. Hash links are prefixed
 // with "/" so they resolve from any route, not just the homepage.
 const links = [
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/services" },
   { label: "About Us", href: "/about" },
   { label: "Career", href: "/career" },
   { label: "Contact", href: "/contact" },
