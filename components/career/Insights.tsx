@@ -15,22 +15,30 @@ export default function Insights() {
   useLayoutEffect(() => {
     if (reduce) return;
     const ctx = gsap.context(() => {
-      gsap.from("[data-insights-head]", {
-        y: 28,
-        opacity: 0,
-        duration: 0.6,
-        ease: "power3.out",
-        stagger: 0.07,
-        scrollTrigger: { trigger: scope.current, start: "top 93%" },
-      });
-      gsap.from("[data-post]", {
-        y: 40,
-        opacity: 0,
-        duration: 0.6,
-        ease: "power3.out",
-        stagger: 0.08,
-        scrollTrigger: { trigger: "[data-post-grid]", start: "top 95%" },
-      });
+      gsap.fromTo(
+        "[data-insights-head]",
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          ease: "power3.out",
+          stagger: 0.07,
+          scrollTrigger: { trigger: scope.current, start: "top 93%" },
+        },
+      );
+      gsap.fromTo(
+        "[data-post]",
+        { y: 40, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          ease: "power3.out",
+          stagger: 0.08,
+          scrollTrigger: { trigger: "[data-post-grid]", start: "top 95%" },
+        },
+      );
     }, scope);
     return () => ctx.revert();
   }, [reduce]);

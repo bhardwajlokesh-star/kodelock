@@ -30,24 +30,32 @@ export default function Culture() {
   useLayoutEffect(() => {
     if (reduce) return;
     const ctx = gsap.context(() => {
-      gsap.from("[data-culture-reveal]", {
-        y: 28,
-        opacity: 0,
-        duration: 0.6,
-        ease: "power3.out",
-        stagger: 0.07,
-        scrollTrigger: { trigger: scope.current, start: "top 93%" },
-      });
-      gsap.from("[data-culture-img]", {
-        y: 40,
-        opacity: 0,
-        scale: 0.92,
-        rotate: (i) => (i % 2 ? 2 : -2),
-        duration: 0.6,
-        ease: "power3.out",
-        stagger: 0.07,
-        scrollTrigger: { trigger: "[data-culture-grid]", start: "top 95%" },
-      });
+      gsap.fromTo(
+        "[data-culture-reveal]",
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          ease: "power3.out",
+          stagger: 0.07,
+          scrollTrigger: { trigger: scope.current, start: "top 93%" },
+        },
+      );
+      gsap.fromTo(
+        "[data-culture-img]",
+        { y: 40, opacity: 0, scale: 0.92, rotate: (i) => (i % 2 ? 2 : -2) },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          rotate: 0,
+          duration: 0.6,
+          ease: "power3.out",
+          stagger: 0.07,
+          scrollTrigger: { trigger: "[data-culture-grid]", start: "top 95%" },
+        },
+      );
       // the two columns drift at different speeds while scrolling past
       gsap.to("[data-col-a]", {
         y: -40,

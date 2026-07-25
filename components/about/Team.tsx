@@ -102,21 +102,29 @@ export default function Team() {
   useLayoutEffect(() => {
     if (reduce) return;
     const ctx = gsap.context(() => {
-      gsap.from("[data-team-head]", {
-        y: 28,
-        opacity: 0,
-        duration: 0.6,
-        ease: "power3.out",
-        stagger: 0.07,
-        scrollTrigger: { trigger: scope.current, start: "top 93%" },
-      });
-      gsap.from("[data-team-strip]", {
-        y: 40,
-        opacity: 0,
-        duration: 1,
-        ease: "power3.out",
-        scrollTrigger: { trigger: "[data-team-strip]", start: "top 93%" },
-      });
+      gsap.fromTo(
+        "[data-team-head]",
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          ease: "power3.out",
+          stagger: 0.07,
+          scrollTrigger: { trigger: scope.current, start: "top 93%" },
+        },
+      );
+      gsap.fromTo(
+        "[data-team-strip]",
+        { y: 40, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: { trigger: "[data-team-strip]", start: "top 93%" },
+        },
+      );
     }, scope);
     return () => ctx.revert();
   }, [reduce]);

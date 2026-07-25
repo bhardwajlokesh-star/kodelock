@@ -32,13 +32,17 @@ export default function Manifesto() {
           },
         },
       );
-      gsap.from("[data-ink-badge]", {
-        y: 20,
-        opacity: 0,
-        duration: 0.5,
-        ease: "power3.out",
-        scrollTrigger: { trigger: scope.current, start: "top 95%" },
-      });
+      gsap.fromTo(
+        "[data-ink-badge]",
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.5,
+          ease: "power3.out",
+          scrollTrigger: { trigger: scope.current, start: "top 95%" },
+        },
+      );
     }, scope);
     return () => ctx.revert();
   }, [reduce]);

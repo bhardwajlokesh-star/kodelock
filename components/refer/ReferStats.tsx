@@ -35,23 +35,31 @@ export default function ReferStats() {
   useLayoutEffect(() => {
     if (reduce) return;
     const ctx = gsap.context(() => {
-      gsap.from("[data-rstat-head]", {
-        y: 28,
-        opacity: 0,
-        duration: 0.6,
-        ease: "power3.out",
-        stagger: 0.06,
-        scrollTrigger: { trigger: scope.current, start: "top 93%" },
-      });
-      gsap.from("[data-rstat-tile]", {
-        y: 28,
-        opacity: 0,
-        scale: 0.95,
-        duration: 0.55,
-        ease: "back.out(1.4)",
-        stagger: 0.06,
-        scrollTrigger: { trigger: "[data-rstat-grid]", start: "top 95%" },
-      });
+      gsap.fromTo(
+        "[data-rstat-head]",
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          ease: "power3.out",
+          stagger: 0.06,
+          scrollTrigger: { trigger: scope.current, start: "top 93%" },
+        },
+      );
+      gsap.fromTo(
+        "[data-rstat-tile]",
+        { y: 28, opacity: 0, scale: 0.95 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.55,
+          ease: "back.out(1.4)",
+          stagger: 0.06,
+          scrollTrigger: { trigger: "[data-rstat-grid]", start: "top 95%" },
+        },
+      );
     }, scope);
     return () => ctx.revert();
   }, [reduce]);

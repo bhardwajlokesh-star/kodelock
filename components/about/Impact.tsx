@@ -19,23 +19,31 @@ export default function Impact() {
   useLayoutEffect(() => {
     if (reduce) return;
     const ctx = gsap.context(() => {
-      gsap.from("[data-impact-reveal]", {
-        y: 28,
-        opacity: 0,
-        duration: 0.6,
-        ease: "power3.out",
-        stagger: 0.06,
-        scrollTrigger: { trigger: scope.current, start: "top 93%" },
-      });
+      gsap.fromTo(
+        "[data-impact-reveal]",
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          ease: "power3.out",
+          stagger: 0.06,
+          scrollTrigger: { trigger: scope.current, start: "top 93%" },
+        },
+      );
       // stat cards rise with a slight overlap
-      gsap.from("[data-stat]", {
-        y: 28,
-        opacity: 0,
-        duration: 0.55,
-        ease: "back.out(1.4)",
-        stagger: 0.06,
-        scrollTrigger: { trigger: "[data-stat-grid]", start: "top 95%" },
-      });
+      gsap.fromTo(
+        "[data-stat]",
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.55,
+          ease: "back.out(1.4)",
+          stagger: 0.06,
+          scrollTrigger: { trigger: "[data-stat-grid]", start: "top 95%" },
+        },
+      );
       // slow amber beam sweeping the divider
       gsap.fromTo(
         "[data-beam]",

@@ -95,22 +95,30 @@ export default function FAQ() {
   useLayoutEffect(() => {
     if (reduce) return;
     const ctx = gsap.context(() => {
-      gsap.from("[data-faq-head]", {
-        y: 28,
-        opacity: 0,
-        duration: 0.6,
-        ease: "power3.out",
-        stagger: 0.07,
-        scrollTrigger: { trigger: scope.current, start: "top 93%" },
-      });
-      gsap.from("[data-faq-item]", {
-        y: 32,
-        opacity: 0,
-        duration: 0.5,
-        ease: "power3.out",
-        stagger: 0.07,
-        scrollTrigger: { trigger: "[data-faq-list]", start: "top 95%" },
-      });
+      gsap.fromTo(
+        "[data-faq-head]",
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          ease: "power3.out",
+          stagger: 0.07,
+          scrollTrigger: { trigger: scope.current, start: "top 93%" },
+        },
+      );
+      gsap.fromTo(
+        "[data-faq-item]",
+        { y: 32, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.5,
+          ease: "power3.out",
+          stagger: 0.07,
+          scrollTrigger: { trigger: "[data-faq-list]", start: "top 95%" },
+        },
+      );
     }, scope);
     return () => ctx.revert();
   }, [reduce]);

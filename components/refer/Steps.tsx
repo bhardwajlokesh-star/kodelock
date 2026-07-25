@@ -32,30 +32,42 @@ export default function Steps() {
   useLayoutEffect(() => {
     if (reduce) return;
     const ctx = gsap.context(() => {
-      gsap.from("[data-steps-head]", {
-        y: 28,
-        opacity: 0,
-        duration: 0.6,
-        ease: "power3.out",
-        stagger: 0.07,
-        scrollTrigger: { trigger: scope.current, start: "top 93%" },
-      });
-      gsap.from("[data-step]", {
-        y: 40,
-        opacity: 0,
-        duration: 0.6,
-        ease: "back.out(1.3)",
-        stagger: 0.08,
-        scrollTrigger: { trigger: "[data-steps-grid]", start: "top 95%" },
-      });
+      gsap.fromTo(
+        "[data-steps-head]",
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          ease: "power3.out",
+          stagger: 0.07,
+          scrollTrigger: { trigger: scope.current, start: "top 93%" },
+        },
+      );
+      gsap.fromTo(
+        "[data-step]",
+        { y: 40, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          ease: "back.out(1.3)",
+          stagger: 0.08,
+          scrollTrigger: { trigger: "[data-steps-grid]", start: "top 95%" },
+        },
+      );
       // the connecting line draws itself as the cards land
-      gsap.from("[data-step-line]", {
-        scaleX: 0,
-        duration: 1.2,
-        ease: "power2.inOut",
-        delay: 0.1,
-        scrollTrigger: { trigger: "[data-steps-grid]", start: "top 95%" },
-      });
+      gsap.fromTo(
+        "[data-step-line]",
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: 1.2,
+          ease: "power2.inOut",
+          delay: 0.1,
+          scrollTrigger: { trigger: "[data-steps-grid]", start: "top 95%" },
+        },
+      );
     }, scope);
     return () => ctx.revert();
   }, [reduce]);

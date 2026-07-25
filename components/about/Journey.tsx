@@ -90,23 +90,31 @@ export default function Journey() {
   useLayoutEffect(() => {
     if (reduce) return;
     const ctx = gsap.context(() => {
-      gsap.from("[data-journey-head]", {
-        y: 28,
-        opacity: 0,
-        duration: 0.6,
-        ease: "power3.out",
-        stagger: 0.07,
-        scrollTrigger: { trigger: scope.current, start: "top 93%" },
-      });
-      gsap.from("[data-journey-card]", {
-        y: 40,
-        opacity: 0,
-        rotate: (i) => (i % 2 ? 1.2 : -1.2),
-        duration: 0.6,
-        ease: "power3.out",
-        stagger: 0.06,
-        scrollTrigger: { trigger: "[data-journey-track]", start: "top 95%" },
-      });
+      gsap.fromTo(
+        "[data-journey-head]",
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          ease: "power3.out",
+          stagger: 0.07,
+          scrollTrigger: { trigger: scope.current, start: "top 93%" },
+        },
+      );
+      gsap.fromTo(
+        "[data-journey-card]",
+        { y: 40, opacity: 0, rotate: (i) => (i % 2 ? 1.2 : -1.2) },
+        {
+          y: 0,
+          opacity: 1,
+          rotate: 0,
+          duration: 0.6,
+          ease: "power3.out",
+          stagger: 0.06,
+          scrollTrigger: { trigger: "[data-journey-track]", start: "top 95%" },
+        },
+      );
     }, scope);
     return () => ctx.revert();
   }, [reduce]);

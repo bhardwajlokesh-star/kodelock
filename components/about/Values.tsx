@@ -118,23 +118,31 @@ export default function Values() {
   useLayoutEffect(() => {
     if (reduce) return;
     const ctx = gsap.context(() => {
-      gsap.from("[data-values-head]", {
-        y: 28,
-        opacity: 0,
-        duration: 0.6,
-        ease: "power3.out",
-        stagger: 0.07,
-        scrollTrigger: { trigger: scope.current, start: "top 93%" },
-      });
-      gsap.from("[data-value-card]", {
-        y: 40,
-        opacity: 0,
-        rotate: (i) => (i % 2 ? 1.5 : -1.5),
-        duration: 0.6,
-        ease: "power3.out",
-        stagger: 0.07,
-        scrollTrigger: { trigger: "[data-values-grid]", start: "top 95%" },
-      });
+      gsap.fromTo(
+        "[data-values-head]",
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          ease: "power3.out",
+          stagger: 0.07,
+          scrollTrigger: { trigger: scope.current, start: "top 93%" },
+        },
+      );
+      gsap.fromTo(
+        "[data-value-card]",
+        { y: 40, opacity: 0, rotate: (i) => (i % 2 ? 1.5 : -1.5) },
+        {
+          y: 0,
+          opacity: 1,
+          rotate: 0,
+          duration: 0.6,
+          ease: "power3.out",
+          stagger: 0.07,
+          scrollTrigger: { trigger: "[data-values-grid]", start: "top 95%" },
+        },
+      );
     }, scope);
     return () => ctx.revert();
   }, [reduce]);

@@ -20,14 +20,18 @@ export default function ReferTerms() {
   useLayoutEffect(() => {
     if (reduce) return;
     const ctx = gsap.context(() => {
-      gsap.from("[data-terms-reveal]", {
-        y: 28,
-        opacity: 0,
-        duration: 0.6,
-        ease: "power3.out",
-        stagger: 0.06,
-        scrollTrigger: { trigger: scope.current, start: "top 93%" },
-      });
+      gsap.fromTo(
+        "[data-terms-reveal]",
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          ease: "power3.out",
+          stagger: 0.06,
+          scrollTrigger: { trigger: scope.current, start: "top 93%" },
+        },
+      );
     }, scope);
     return () => ctx.revert();
   }, [reduce]);
