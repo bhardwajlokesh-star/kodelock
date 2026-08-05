@@ -690,9 +690,9 @@ export default function LivePlacements() {
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.6, ease: EASE }}
           >
-            <span className="eyebrow">Live from the pipeline</span>
+            <span className="eyebrow">Straight from the pipeline</span>
             <h2 className="mt-3 max-w-2xl text-4xl font-bold tracking-[-0.02em] text-ink sm:text-5xl md:text-6xl">
-              Live placement updates of{" "}
+              Placement updates of{" "}
               <span className="text-amber">our candidates</span>
             </h2>
           </motion.div>

@@ -18,7 +18,7 @@ import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 // Placeholder roster — portraits are generated stand-ins in
 // public/Images/team; swap files and names as the real roster lands.
 const members = [
-  { name: "Lokesh Bhardwaj", role: "Founder & CEO", img: "/Images/team/member-1.svg" },
+  { name: "Krishna B", role: "Founder & CEO", img: "/Images/team/member-1.svg" },
   { name: "Ananya Verma", role: "Head of Placements", img: "/Images/team/member-2.svg" },
   { name: "Rahul Saini", role: "Lead Technical Recruiter", img: "/Images/team/member-3.svg" },
   { name: "Sneha Kulkarni", role: "Career Coaching Lead", img: "/Images/team/member-4.svg" },

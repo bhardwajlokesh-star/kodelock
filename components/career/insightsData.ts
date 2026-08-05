@@ -347,7 +347,7 @@ export const posts: Post[] = [
   {
     slug: "will-ai-replace-entry-level-tech-jobs",
     date: "June 30, 2026",
-    author: "Lokesh Bhardwaj",
+    author: "Krishna B",
     role: "Founder & CEO",
     readTime: "6 min read",
     topic: "Market & AI",
