@@ -4,6 +4,13 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import MagneticButton from "@/components/ui/MagneticButton";
 import AnimatedText from "@/components/ui/AnimatedText";
+import { CONTACT_EMAIL } from "@/lib/contact";
+
+// Opens the visitor's mail client addressed to the official inbox, with the
+// subject pre-filled so enquiries arrive already labelled.
+const BOOK_A_CALL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+  "Consultation request — Kodelock Technologies",
+)}`;
 
 export default function CTA() {
   return (
@@ -61,7 +68,7 @@ export default function CTA() {
             transition={{ delay: 0.62, type: "spring", stiffness: 140, damping: 16 }}
             className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
           >
-            <MagneticButton href="#contact" variant="primary">
+            <MagneticButton href={BOOK_A_CALL} variant="primary">
               Book a call
             </MagneticButton>
             <p className="mono text-xs uppercase tracking-[0.16em] text-cream/60">

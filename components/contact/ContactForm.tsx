@@ -5,8 +5,7 @@ import { motion } from "framer-motion";
 import { MapPin, Mail, Timer, Send } from "lucide-react";
 import { gsap } from "@/lib/gsapClient";
 import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
-
-const CONTACT_EMAIL = "hello@kodelocktechnologies.com";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 const audiences = ["Job seeker", "Employer"] as const;
 type Audience = (typeof audiences)[number];

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useLenis } from "lenis/react";
 import {
   AnimatePresence,
   motion,
@@ -464,19 +465,37 @@ function PlacementModal({
   onClose: () => void;
   reduced: boolean;
 }) {
+  const lenis = useLenis();
+
   // Escape to close, and hold the page still while the dialog is open.
+  // Lenis runs its own wheel loop on the window, so body overflow alone
+  // doesn't stop it — the page keeps scrolling under the dialog. Stopping
+  // Lenis (plus data-lenis-prevent on the scroll container below) hands
+  // the wheel back to the dialog.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     document.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+
+    // The scrolling element is <html>, not <body> — locking body alone leaves
+    // the page free to move. Pad by the scrollbar width so removing it
+    // doesn't shift the layout sideways.
+    const html = document.documentElement;
+    const scrollbar = window.innerWidth - html.clientWidth;
+    const prevOverflow = html.style.overflow;
+    const prevPadding = html.style.paddingRight;
+    html.style.overflow = "hidden";
+    if (scrollbar > 0) html.style.paddingRight = `${scrollbar}px`;
+    lenis?.stop();
+
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
+      html.style.overflow = prevOverflow;
+      html.style.paddingRight = prevPadding;
+      lenis?.start();
     };
-  }, [onClose]);
+  }, [onClose, lenis]);
 
   const facts = [
     { label: "Role", value: p.role },
@@ -500,11 +519,12 @@ function PlacementModal({
         aria-modal="true"
         aria-label={`${p.name} — placement detail`}
         onClick={(e) => e.stopPropagation()}
+        data-lenis-prevent
         initial={reduced ? false : { opacity: 0, y: 40, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={reduced ? undefined : { opacity: 0, y: 24, scale: 0.98 }}
         transition={{ duration: 0.35, ease: EASE }}
-        className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-cream shadow-raised sm:rounded-3xl"
+        className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-t-3xl bg-cream shadow-raised sm:rounded-3xl"
       >
         {/* brand header */}
         <div className="relative overflow-hidden rounded-t-3xl border-b border-hairline bg-gradient-to-br from-white to-slate-50 px-6 py-7 md:px-8">

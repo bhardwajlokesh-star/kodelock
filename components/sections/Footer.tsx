@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Linkedin, Twitter, Mail, Instagram } from "lucide-react";
+import { Linkedin, Youtube, Mail, Instagram } from "lucide-react";
+import { CONTACT_EMAIL, SOCIALS } from "@/lib/contact";
 
 // `href: "#"` entries are still placeholders awaiting a destination.
 const columns = [
@@ -34,10 +35,10 @@ const columns = [
 ];
 
 const socials = [
-  { icon: Linkedin, label: "LinkedIn" },
-  { icon: Twitter, label: "X" },
-  { icon: Instagram, label: "Instagram" },
-  { icon: Mail, label: "Email" },
+  { icon: Linkedin, label: "LinkedIn", href: SOCIALS.linkedin },
+  { icon: Instagram, label: "Instagram", href: SOCIALS.instagram },
+  { icon: Youtube, label: "YouTube", href: SOCIALS.youtube },
+  { icon: Mail, label: "Email", href: `mailto:${CONTACT_EMAIL}` },
 ];
 
 export default function Footer() {
@@ -65,12 +66,34 @@ export default function Footer() {
               <div className="mt-6 flex flex-wrap gap-3">
                 {socials.map((s) => {
                   const Icon = s.icon;
+                  const base =
+                    "flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-cream transition-all duration-200";
+
+                  // No confirmed URL yet — render the mark, but don't ship a
+                  // link that goes nowhere.
+                  if (!s.href) {
+                    return (
+                      <span
+                        key={s.label}
+                        aria-label={`${s.label} — coming soon`}
+                        title={`${s.label} — coming soon`}
+                        className={`${base} opacity-45`}
+                      >
+                        <Icon className="h-4 w-4" strokeWidth={2} />
+                      </span>
+                    );
+                  }
+
+                  const external = s.href.startsWith("http");
                   return (
                     <a
                       key={s.label}
-                      href="#"
+                      href={s.href}
                       aria-label={s.label}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-cream transition-all duration-200 hover:-translate-y-0.5 hover:border-amber hover:bg-amber/15 hover:text-amber"
+                      {...(external
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                      className={`${base} hover:-translate-y-0.5 hover:border-amber hover:bg-amber/15 hover:text-amber`}
                     >
                       <Icon className="h-4 w-4" strokeWidth={2} />
                     </a>
@@ -104,9 +127,12 @@ export default function Footer() {
             <p className="text-center text-cream/70 md:text-left">
               © {new Date().getFullYear()} Kodelock Technologies (Kodelock LLC). All rights reserved.
             </p>
-            <p className="text-cream/70">
-              Crafted by <span className="font-semibold text-amber">Openedze Solutions</span>
-            </p>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="text-cream/70 transition-colors hover:text-amber"
+            >
+              {CONTACT_EMAIL}
+            </a>
           </div>
         </div>
       </div>
