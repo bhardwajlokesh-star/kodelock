@@ -104,7 +104,7 @@ function PostCard({ post }: { post: Post }) {
           <TopicChip topic={post.topic} />
         </span>
         <span className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-ink shadow-soft backdrop-blur transition-all duration-300 group-hover:rotate-45 group-hover:bg-amber">
-          <ArrowUpRight className="h-4.5 w-4.5" />
+          <ArrowUpRight className="h-[18px] w-[18px]" />
         </span>
       </div>
 

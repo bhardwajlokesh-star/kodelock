@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
+  AnimatePresence,
   motion,
   useMotionValue,
   useMotionTemplate,
@@ -17,6 +19,7 @@ import {
   Briefcase,
   BadgeCheck,
   Sparkles,
+  X,
 } from "lucide-react";
 import { EASE, fadeUp, blurFadeUp, staggerParent } from "@/lib/motion";
 import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
@@ -274,7 +277,15 @@ const cardV: Variants = {
   },
 };
 
-function PlacementCard({ p, reduced }: { p: Placement; reduced: boolean }) {
+function PlacementCard({
+  p,
+  reduced,
+  onOpen,
+}: {
+  p: Placement;
+  reduced: boolean;
+  onOpen: (p: Placement) => void;
+}) {
   const ref = useRef<HTMLElement>(null);
 
   // cursor-driven 3D tilt
@@ -408,6 +419,8 @@ function PlacementCard({ p, reduced }: { p: Placement; reduced: boolean }) {
 
           <button
             type="button"
+            onClick={() => onOpen(p)}
+            aria-label={`View more about ${p.name}'s placement`}
             className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-white transition-transform duration-300 hover:translate-x-0.5"
           >
             View More
@@ -421,8 +434,184 @@ function PlacementCard({ p, reduced }: { p: Placement; reduced: boolean }) {
   );
 }
 
+/* The stages every placement on this board runs through. Describes our
+   process — deliberately not a claim about any individual candidate. */
+const TRACK = [
+  {
+    title: "Positioning",
+    body: "Profile rebuilt around the target role so it reads like the hire the team is already looking for.",
+  },
+  {
+    title: "Targeted applications",
+    body: "A shortlist of employers that hire this profile and have sponsored before — not a mass send.",
+  },
+  {
+    title: "Interview preparation",
+    body: "Mock rounds under real conditions, with feedback on delivery as well as answers.",
+  },
+  {
+    title: "Offer and negotiation",
+    body: "The package read in full and benchmarked before anything gets signed.",
+  },
+];
+
+function PlacementModal({
+  p,
+  onClose,
+  reduced,
+}: {
+  p: Placement;
+  onClose: () => void;
+  reduced: boolean;
+}) {
+  // Escape to close, and hold the page still while the dialog is open.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [onClose]);
+
+  const facts = [
+    { label: "Role", value: p.role },
+    { label: "Company", value: p.company },
+    { label: "Package", value: p.offer },
+    ...(p.perk ? [{ label: "Included", value: p.perk }] : []),
+    ...(p.location ? [{ label: "Location", value: p.location }] : []),
+  ];
+
+  return (
+    <motion.div
+      initial={reduced ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25, ease: EASE }}
+      onClick={onClose}
+      className="fixed inset-0 z-[100] flex items-end justify-center bg-ink/45 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+    >
+      <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${p.name} — placement detail`}
+        onClick={(e) => e.stopPropagation()}
+        initial={reduced ? false : { opacity: 0, y: 40, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={reduced ? undefined : { opacity: 0, y: 24, scale: 0.98 }}
+        transition={{ duration: 0.35, ease: EASE }}
+        className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-cream shadow-raised sm:rounded-3xl"
+      >
+        {/* brand header */}
+        <div className="relative overflow-hidden rounded-t-3xl border-b border-hairline bg-gradient-to-br from-white to-slate-50 px-6 py-7 md:px-8">
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full blur-3xl"
+            style={{ backgroundColor: p.tint, opacity: 0.18 }}
+          />
+          <div className="relative flex items-start justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <Image
+                src={p.logo}
+                alt=""
+                width={144}
+                height={144}
+                unoptimized
+                className="h-11 w-11 object-contain"
+              />
+              <div>
+                <p className="text-[22px] font-bold leading-none tracking-tight text-ink/85">
+                  {p.company}
+                </p>
+                <p className="mt-1.5 text-sm text-ink/55">{p.status}</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-hairline bg-white text-ink transition-colors hover:border-amber/60 hover:bg-amber-soft"
+            >
+              <X className="h-[18px] w-[18px]" strokeWidth={2.4} />
+            </button>
+          </div>
+        </div>
+
+        <div className="px-6 py-7 md:px-8">
+          <LiveBadge />
+          <h3 className="mt-4 text-3xl font-bold leading-[1.12] tracking-[-0.01em] text-ink md:text-4xl">
+            {p.name}
+          </h3>
+          <p className="mt-2 flex items-center gap-1.5 text-lg font-semibold text-ink/85">
+            <Briefcase className="h-[18px] w-[18px] shrink-0 text-amber" strokeWidth={2.2} />
+            {p.role}
+          </p>
+
+          {/* the verified facts of this placement */}
+          <dl className="mt-6 grid grid-cols-2 gap-3">
+            {facts.map((f) => (
+              <div
+                key={f.label}
+                className="rounded-2xl border border-hairline bg-white p-4"
+              >
+                <dt className="mono text-[10px] uppercase tracking-[0.16em] text-ink/45">
+                  {f.label}
+                </dt>
+                <dd className="mt-1.5 font-semibold text-ink">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <h4 className="mt-8 text-sm font-bold uppercase tracking-[0.14em] text-ink/60">
+            How placements like this run
+          </h4>
+          <ol className="mt-4 space-y-3">
+            {TRACK.map((t, i) => (
+              <li key={t.title} className="flex items-start gap-3">
+                <span className="mono mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-amber-soft text-[11px] font-bold text-ink">
+                  {i + 1}
+                </span>
+                <div>
+                  <p className="font-semibold text-ink">{t.title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">{t.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-8 flex flex-col gap-3 border-t border-hairline pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-muted">Want a placement that looks like this?</p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/services"
+                onClick={onClose}
+                className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-amber/60 hover:bg-amber-soft"
+              >
+                Our services
+              </Link>
+              <Link
+                href="/#contact"
+                onClick={onClose}
+                className="inline-flex items-center gap-2 rounded-full bg-amber px-4 py-2.5 text-sm font-semibold text-ink shadow-glow transition-colors hover:bg-amber-hover"
+              >
+                Book a consultation
+                <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
 export default function LivePlacements() {
   const reduce = useSafeReducedMotion();
+  const [selected, setSelected] = useState<Placement | null>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
@@ -521,12 +710,27 @@ export default function LivePlacements() {
           className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [-webkit-overflow-scrolling:touch]"
         >
           {placements.map((p) => (
-            <PlacementCard key={p.name} p={p} reduced={!!reduce} />
+            <PlacementCard
+              key={p.name}
+              p={p}
+              reduced={!!reduce}
+              onOpen={setSelected}
+            />
           ))}
           {/* trailing spacer so the last card can snap fully into view */}
           <div aria-hidden className="w-px shrink-0" />
         </motion.div>
       </div>
+
+      <AnimatePresence>
+        {selected && (
+          <PlacementModal
+            p={selected}
+            reduced={!!reduce}
+            onClose={() => setSelected(null)}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 }
