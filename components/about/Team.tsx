@@ -14,58 +14,10 @@ import {
 import { Linkedin } from "lucide-react";
 import { gsap } from "@/lib/gsapClient";
 import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
+import { TEAM } from "@/lib/team";
 
-// Leadership first, then the recruiting desk.
-const members = [
-  {
-    name: "Krishna B",
-    role: "Founder & CEO",
-    img: "/Images/team/krishna-b.png",
-    linkedin: "https://www.linkedin.com/in/krishna-b-2668a9387/",
-  },
-  {
-    name: "Gopal Prasad Rao",
-    role: "Co-founder",
-    img: "/Images/team/gopal-prasad-rao.png",
-    linkedin: "https://www.linkedin.com/in/gopal-prasad-rao-15809b200/",
-  },
-  {
-    name: "Harsh Bhatt",
-    role: "Managing Director",
-    img: "/Images/team/harsh-bhatt.png",
-    linkedin: "https://www.linkedin.com/in/harsh-bhatt-bb40861b3/",
-  },
-  {
-    name: "Sakshi Swami",
-    role: "Career Advisor",
-    img: "/Images/team/sakshi-swami.jpeg",
-    linkedin: "https://www.linkedin.com/in/sakshi-swami-b0295b235/",
-  },
-  {
-    name: "Kunjan Bhatt",
-    role: "Senior Recruiter",
-    img: "/Images/team/kunjan-bhatt.png",
-    linkedin: "https://www.linkedin.com/in/kunjan-bhatt-0479761b1/",
-  },
-  {
-    name: "Kunal Sharma",
-    role: "Bench Sales Recruiter",
-    img: "/Images/team/kunal-sharma.png",
-    linkedin: "https://www.linkedin.com/in/kunal-sharma-a71139223/",
-  },
-  {
-    name: "Vaibhav Kumar",
-    role: "Bench Sales Recruiter",
-    img: "/Images/team/vaibhav-kumar.png",
-    linkedin: "https://www.linkedin.com/in/vaibhav-kumar-1ba3b7325/",
-  },
-  {
-    name: "Sumit Rajput",
-    role: "Bench Sales Recruiter",
-    img: "/Images/team/sumit-rajput.png",
-    linkedin: "https://www.linkedin.com/in/sumitrajputmehcanicalenginner/",
-  },
-];
+// Roster lives in lib/team.ts so bylines and this strip can't drift apart.
+const members = TEAM;
 
 // rendered twice so a 50% translate wraps seamlessly
 const run = [...members, ...members];

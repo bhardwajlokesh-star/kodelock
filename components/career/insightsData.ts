@@ -33,8 +33,8 @@ export const posts: Post[] = [
   {
     slug: "f-1-duration-of-status-rule",
     date: "July 21, 2026",
-    author: "Ananya Verma",
-    role: "Head of Placements",
+    author: "Sakshi Swami",
+    role: "Career Advisor",
     readTime: "7 min read",
     topic: "Visa & Policy",
     title:
@@ -122,8 +122,8 @@ export const posts: Post[] = [
   {
     slug: "mock-interview-before-us-client-interview",
     date: "July 17, 2026",
-    author: "Vikram Chauhan",
-    role: "Interview Prep Coach",
+    author: "Kunjan Bhatt",
+    role: "Senior Recruiter",
     readTime: "5 min read",
     topic: "Interviews",
     title: "Before your U.S. client interview, do this one thing first",
@@ -193,8 +193,8 @@ export const posts: Post[] = [
   {
     slug: "laid-off-on-opt",
     date: "July 16, 2026",
-    author: "Sneha Kulkarni",
-    role: "Career Coaching Lead",
+    author: "Sakshi Swami",
+    role: "Career Advisor",
     readTime: "6 min read",
     topic: "OPT Playbook",
     title: "Laid off on OPT? Protect the timeline before you touch the job boards",
@@ -276,8 +276,8 @@ export const posts: Post[] = [
   {
     slug: "first-30-days-of-opt",
     date: "July 9, 2026",
-    author: "Rahul Saini",
-    role: "Lead Technical Recruiter",
+    author: "Kunjan Bhatt",
+    role: "Senior Recruiter",
     readTime: "5 min read",
     topic: "OPT Playbook",
     title: "The first 30 days of OPT: what the students who get calls do differently",
@@ -420,8 +420,8 @@ export const posts: Post[] = [
   {
     slug: "stem-opt-rejection-mistakes",
     date: "June 16, 2026",
-    author: "Ananya Verma",
-    role: "Head of Placements",
+    author: "Harsh Bhatt",
+    role: "Managing Director",
     readTime: "5 min read",
     topic: "Visa & Policy",
     title: "STEM OPT rejections: the mistakes that quietly end U.S. careers",
@@ -482,8 +482,8 @@ export const posts: Post[] = [
   {
     slug: "h1b-100k-fee-struck-down",
     date: "June 11, 2026",
-    author: "Arjun Mehta",
-    role: "Employer Partnerships",
+    author: "Gopal Prasad Rao",
+    role: "Co-founder",
     readTime: "5 min read",
     topic: "Visa & Policy",
     title: "The $100,000 H-1B fee was struck down — what changes for sponsorship",
@@ -549,8 +549,8 @@ export const posts: Post[] = [
   {
     slug: "multiple-jobs-on-opt",
     date: "June 9, 2026",
-    author: "Divya Nair",
-    role: "Résumé & Branding",
+    author: "Kunal Sharma",
+    role: "Bench Sales Recruiter",
     readTime: "4 min read",
     topic: "OPT Playbook",
     title: "Can you work multiple jobs on OPT? Usually yes — and it can be the stronger play",
@@ -612,8 +612,8 @@ export const posts: Post[] = [
   {
     slug: "stem-opt-rules-2026",
     date: "June 3, 2026",
-    author: "Ishita Rao",
-    role: "Operations & HR",
+    author: "Harsh Bhatt",
+    role: "Managing Director",
     readTime: "6 min read",
     topic: "Visa & Policy",
     title: "STEM OPT in 2026: the rules worth knowing before you need them",
@@ -683,8 +683,8 @@ export const posts: Post[] = [
   {
     slug: "opt-clock-running-no-job-yet",
     date: "June 1, 2026",
-    author: "Sneha Kulkarni",
-    role: "Career Coaching Lead",
+    author: "Sakshi Swami",
+    role: "Career Advisor",
     readTime: "5 min read",
     topic: "OPT Playbook",
     title: "When the OPT clock keeps running and the job still hasn't come",

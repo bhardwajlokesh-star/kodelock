@@ -3,12 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowLeft, CalendarDays, Clock3, PenLine } from "lucide-react";
+import { ArrowLeft, CalendarDays, Clock3, Linkedin, PenLine } from "lucide-react";
 import MagneticButton from "@/components/ui/MagneticButton";
 import { EASE, staggerParent, fadeUp, blurFadeUp } from "@/lib/motion";
+import { getTeamMember } from "@/lib/team";
 import type { Post } from "./insightsData";
 
 export default function ArticleView({ post }: { post: Post }) {
+  // Bylines are team members, so the sign-off can carry a real face and link.
+  const author = getTeamMember(post.author);
+
   return (
     <article className="relative pb-24 pt-36 md:pt-44">
       {/* warm ambient background */}
@@ -128,9 +132,33 @@ export default function ArticleView({ post }: { post: Post }) {
 
           {/* author sign-off + CTA */}
           <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-3xl border border-hairline bg-white p-7 shadow-soft sm:flex-row sm:items-center md:p-8">
-            <div>
-              <p className="font-bold text-ink">{post.author}</p>
-              <p className="text-sm text-muted">{post.role}, Kodelock Technologies</p>
+            <div className="flex items-center gap-4">
+              {author && (
+                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-hairline bg-slate-100">
+                  <Image
+                    src={author.img}
+                    alt=""
+                    fill
+                    sizes="56px"
+                    className="object-cover object-top"
+                  />
+                </div>
+              )}
+              <div>
+                <p className="font-bold text-ink">{post.author}</p>
+                <p className="text-sm text-muted">{post.role}, Kodelock Technologies</p>
+                {author && (
+                  <a
+                    href={author.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-amber"
+                  >
+                    <Linkedin className="h-3.5 w-3.5 text-amber" />
+                    Connect on LinkedIn
+                  </a>
+                )}
+              </div>
             </div>
             <MagneticButton href="/#contact" variant="primary" className="px-6 py-3 text-sm">
               Book a consultation
