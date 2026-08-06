@@ -3,6 +3,8 @@
  * change here updates the CTA, the contact page and the footer together.
  */
 
+export const SITE_URL = "https://kodelocktech.com";
+
 export const CONTACT_EMAIL = "hello@kodelocktechnologies.com";
 export const CAREERS_EMAIL = "careers@kodelocktechnologies.com";
 

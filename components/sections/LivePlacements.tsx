@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useLenis } from "lenis/react";
 import {
   AnimatePresence,
   motion,
@@ -24,6 +23,7 @@ import {
 } from "lucide-react";
 import { EASE, fadeUp, blurFadeUp, staggerParent } from "@/lib/motion";
 import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
+import { useScrollLock } from "@/lib/useScrollLock";
 
 type Placement = {
   name: string;
@@ -465,37 +465,15 @@ function PlacementModal({
   onClose: () => void;
   reduced: boolean;
 }) {
-  const lenis = useLenis();
+  useScrollLock(true);
 
-  // Escape to close, and hold the page still while the dialog is open.
-  // Lenis runs its own wheel loop on the window, so body overflow alone
-  // doesn't stop it — the page keeps scrolling under the dialog. Stopping
-  // Lenis (plus data-lenis-prevent on the scroll container below) hands
-  // the wheel back to the dialog.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     document.addEventListener("keydown", onKey);
-
-    // The scrolling element is <html>, not <body> — locking body alone leaves
-    // the page free to move. Pad by the scrollbar width so removing it
-    // doesn't shift the layout sideways.
-    const html = document.documentElement;
-    const scrollbar = window.innerWidth - html.clientWidth;
-    const prevOverflow = html.style.overflow;
-    const prevPadding = html.style.paddingRight;
-    html.style.overflow = "hidden";
-    if (scrollbar > 0) html.style.paddingRight = `${scrollbar}px`;
-    lenis?.stop();
-
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      html.style.overflow = prevOverflow;
-      html.style.paddingRight = prevPadding;
-      lenis?.start();
-    };
-  }, [onClose, lenis]);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
 
   const facts = [
     { label: "Role", value: p.role },

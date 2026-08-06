@@ -7,6 +7,7 @@ import Bento from "@/components/sections/Bento";
 import LivePlacements from "@/components/sections/LivePlacements";
 import WhyKodelock from "@/components/sections/WhyKodelock";
 import Testimonials from "@/components/sections/Testimonials";
+import VideoStories from "@/components/sections/VideoStories";
 import CTA from "@/components/sections/CTA";
 import Footer from "@/components/sections/Footer";
 
@@ -22,6 +23,7 @@ export default function Home() {
         <Bento />
         <WhyKodelock />
         <Testimonials />
+        <VideoStories />
         <LivePlacements />
         <CTA />
       </main>

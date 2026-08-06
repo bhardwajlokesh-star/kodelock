@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { forwardRef, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MapPin, Clock, Users, ArrowUpRight, Laptop } from "lucide-react";
 import { EASE } from "@/lib/motion";
@@ -17,9 +17,13 @@ function matches(job: Job, f: Filter) {
   return job.mode === f;
 }
 
-function JobCard({ job }: { job: Job }) {
+/* forwardRef because AnimatePresence mode="popLayout" measures each child
+   through a ref — a plain function component here logs a React warning and
+   the exit animation can't be measured. */
+const JobCard = forwardRef<HTMLDivElement, { job: Job }>(function JobCard({ job }, ref) {
   return (
     <motion.article
+      ref={ref}
       layout
       initial={{ opacity: 0, y: 24, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -63,7 +67,7 @@ function JobCard({ job }: { job: Job }) {
       <span className="absolute bottom-0 left-0 h-[3px] w-0 bg-amber transition-all duration-500 group-hover:w-full" />
     </motion.article>
   );
-}
+});
 
 export default function Roles() {
   const scope = useRef<HTMLElement>(null);

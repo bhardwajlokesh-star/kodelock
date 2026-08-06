@@ -7,30 +7,34 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // rgb(var(--x-rgb) / <alpha-value>) so opacity modifiers (text-cream/70,
+      // bg-ink/85, from-ink/40 …) actually generate CSS. With a bare hex var
+      // Tailwind emits nothing for the modified class and the element falls
+      // back to its inherited colour.
       colors: {
-        cream: "var(--cream)",
+        cream: "rgb(var(--cream-rgb) / <alpha-value>)",
         ink: {
-          DEFAULT: "var(--ink)",
-          deep: "var(--ink-deep)",
+          DEFAULT: "rgb(var(--ink-rgb) / <alpha-value>)",
+          deep: "rgb(var(--ink-deep-rgb) / <alpha-value>)",
         },
         amber: {
-          DEFAULT: "var(--amber)",
-          hover: "var(--amber-hover)",
-          soft: "var(--amber-soft)",
+          DEFAULT: "rgb(var(--amber-rgb) / <alpha-value>)",
+          hover: "rgb(var(--amber-hover-rgb) / <alpha-value>)",
+          soft: "rgb(var(--amber-soft-rgb) / <alpha-value>)",
         },
         slate: {
-          50: "var(--slate-50)",
-          100: "var(--slate-100)",
-          200: "var(--slate-200)",
-          300: "var(--slate-300)",
-          400: "var(--slate-400)",
-          500: "var(--slate-500)",
-          600: "var(--slate-600)",
-          700: "var(--slate-700)",
-          900: "var(--slate-900)",
+          50: "rgb(var(--slate-50-rgb) / <alpha-value>)",
+          100: "rgb(var(--slate-100-rgb) / <alpha-value>)",
+          200: "rgb(var(--slate-200-rgb) / <alpha-value>)",
+          300: "rgb(var(--slate-300-rgb) / <alpha-value>)",
+          400: "rgb(var(--slate-400-rgb) / <alpha-value>)",
+          500: "rgb(var(--slate-500-rgb) / <alpha-value>)",
+          600: "rgb(var(--slate-600-rgb) / <alpha-value>)",
+          700: "rgb(var(--slate-700-rgb) / <alpha-value>)",
+          900: "rgb(var(--slate-900-rgb) / <alpha-value>)",
         },
-        muted: "var(--muted)",
-        hairline: "var(--border)",
+        muted: "rgb(var(--muted-rgb) / <alpha-value>)",
+        hairline: "rgb(var(--border-rgb) / <alpha-value>)",
       },
       fontFamily: {
         sans: ["var(--font-poppins)", "system-ui", "sans-serif"],

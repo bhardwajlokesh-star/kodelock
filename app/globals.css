@@ -23,6 +23,30 @@
   --slate-900: #262a34;
   --muted: #5b6270; /* secondary/body text */
   --border: #e7e2db; /* warm hairline borders on cream */
+
+  /* Channel triplets of the same palette. Tailwind needs these to build
+     rgb(... / <alpha-value>), which is what makes opacity modifiers like
+     `text-cream/70` work — against a plain hex var Tailwind emits no rule at
+     all and the element silently falls back to its inherited colour. The hex
+     vars above stay for the handful of places that use var(--x) directly
+     inside arbitrary values. */
+  --cream-rgb: 248 245 241;
+  --ink-rgb: 38 42 52;
+  --ink-deep-rgb: 27 30 38;
+  --amber-rgb: 239 162 61;
+  --amber-hover-rgb: 217 138 34;
+  --amber-soft-rgb: 251 229 201;
+  --slate-50-rgb: 246 247 249;
+  --slate-100-rgb: 236 238 241;
+  --slate-200-rgb: 220 223 229;
+  --slate-300-rgb: 191 196 206;
+  --slate-400-rgb: 139 147 161;
+  --slate-500-rgb: 100 108 124;
+  --slate-600-rgb: 74 81 95;
+  --slate-700-rgb: 55 60 72;
+  --slate-900-rgb: 38 42 52;
+  --muted-rgb: 91 98 112;
+  --border-rgb: 231 226 219;
 }
 
 @layer base {
