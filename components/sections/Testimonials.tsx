@@ -10,7 +10,7 @@ import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 const testimonials = [
   {
     name: "Krishna B",
-    role: "Founder & Lead, Kodelock",
+    role: "Founder & CEO, Kodelock Technologies",
     rating: 4.9,
     quote:
       "Helping businesses hire smarter and professionals grow faster — that's the whole reason Kodelock exists.",
@@ -18,7 +18,7 @@ const testimonials = [
   },
   {
     name: "Kunal Sharma",
-    role: "Recruitment Partner",
+    role: "Bench Sales Recruiter, Kodelock Technologies",
     rating: 4.8,
     quote:
       "Bridging exceptional talent and business success through strategic, people-first recruitment.",
@@ -26,7 +26,7 @@ const testimonials = [
   },
   {
     name: "Vaibhav Kumar",
-    role: "Talent Advisor",
+    role: "Bench Sales Recruiter, Kodelock Technologies",
     rating: 5.0,
     quote: "Turning hiring challenges into success stories, one placement at a time.",
     photo: "/Images/Reviews/vaibhav.png",

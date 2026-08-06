@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { MapPin, Mail, Timer, Send } from "lucide-react";
 import { gsap } from "@/lib/gsapClient";
 import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
-import { CONTACT_EMAIL } from "@/lib/contact";
+import { ADDRESS, CONTACT_EMAIL } from "@/lib/contact";
 
 const audiences = ["Job seeker", "Employer"] as const;
 type Audience = (typeof audiences)[number];
@@ -14,7 +14,8 @@ const infoCards = [
   {
     icon: MapPin,
     title: "Visit us",
-    lines: ["Wilmington, Delaware, US", "Gandhinagar, Gujarat, India"],
+    lines: [ADDRESS.line1, ADDRESS.line2],
+    href: ADDRESS.mapsUrl,
   },
   {
     icon: Mail,
@@ -128,7 +129,15 @@ export default function ContactForm() {
               const cls =
                 "group flex items-start gap-4 rounded-3xl border border-hairline bg-white p-5 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:border-amber/50 hover:shadow-card";
               return card.href ? (
-                <a key={card.title} data-connect-reveal href={card.href} className={cls}>
+                <a
+                  key={card.title}
+                  data-connect-reveal
+                  href={card.href}
+                  {...(card.href.startsWith("http")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  className={cls}
+                >
                   {inner}
                 </a>
               ) : (

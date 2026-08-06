@@ -15,17 +15,56 @@ import { Linkedin } from "lucide-react";
 import { gsap } from "@/lib/gsapClient";
 import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 
-// Placeholder roster — portraits are generated stand-ins in
-// public/Images/team; swap files and names as the real roster lands.
+// Leadership first, then the recruiting desk.
 const members = [
-  { name: "Krishna B", role: "Founder & CEO", img: "/Images/team/member-1.svg" },
-  { name: "Ananya Verma", role: "Head of Placements", img: "/Images/team/member-2.svg" },
-  { name: "Rahul Saini", role: "Lead Technical Recruiter", img: "/Images/team/member-3.svg" },
-  { name: "Sneha Kulkarni", role: "Career Coaching Lead", img: "/Images/team/member-4.svg" },
-  { name: "Arjun Mehta", role: "Employer Partnerships", img: "/Images/team/member-5.svg" },
-  { name: "Divya Nair", role: "Résumé & Branding", img: "/Images/team/member-6.svg" },
-  { name: "Vikram Chauhan", role: "Interview Prep Coach", img: "/Images/team/member-7.svg" },
-  { name: "Ishita Rao", role: "Operations & HR", img: "/Images/team/member-8.svg" },
+  {
+    name: "Krishna B",
+    role: "Founder & CEO",
+    img: "/Images/team/krishna-b.png",
+    linkedin: "https://www.linkedin.com/in/krishna-b-2668a9387/",
+  },
+  {
+    name: "Gopal Prasad Rao",
+    role: "Co-founder",
+    img: "/Images/team/gopal-prasad-rao.png",
+    linkedin: "https://www.linkedin.com/in/gopal-prasad-rao-15809b200/",
+  },
+  {
+    name: "Harsh Bhatt",
+    role: "Managing Director",
+    img: "/Images/team/harsh-bhatt.png",
+    linkedin: "https://www.linkedin.com/in/harsh-bhatt-bb40861b3/",
+  },
+  {
+    name: "Sakshi Swami",
+    role: "Career Advisor",
+    img: "/Images/team/sakshi-swami.jpeg",
+    linkedin: "https://www.linkedin.com/in/sakshi-swami-b0295b235/",
+  },
+  {
+    name: "Kunjan Bhatt",
+    role: "Senior Recruiter",
+    img: "/Images/team/kunjan-bhatt.png",
+    linkedin: "https://www.linkedin.com/in/kunjan-bhatt-0479761b1/",
+  },
+  {
+    name: "Kunal Sharma",
+    role: "Bench Sales Recruiter",
+    img: "/Images/team/kunal-sharma.png",
+    linkedin: "https://www.linkedin.com/in/kunal-sharma-a71139223/",
+  },
+  {
+    name: "Vaibhav Kumar",
+    role: "Bench Sales Recruiter",
+    img: "/Images/team/vaibhav-kumar.png",
+    linkedin: "https://www.linkedin.com/in/vaibhav-kumar-1ba3b7325/",
+  },
+  {
+    name: "Sumit Rajput",
+    role: "Bench Sales Recruiter",
+    img: "/Images/team/sumit-rajput.png",
+    linkedin: "https://www.linkedin.com/in/sumitrajputmehcanicalenginner/",
+  },
 ];
 
 // rendered twice so a 50% translate wraps seamlessly
@@ -42,18 +81,22 @@ const MAX_BOOST = 14; // extra %/s at full scroll speed
 function MemberCard({ m }: { m: (typeof members)[number] }) {
   return (
     <div className="group w-[240px] shrink-0 sm:w-[270px]">
-      <div className="relative overflow-hidden rounded-3xl border border-hairline bg-white shadow-soft transition-shadow duration-500 group-hover:shadow-raised">
+      {/* Fixed 4:5 frame — the source photos are a mix of portrait, square and
+          landscape, so every card has to crop to the same shape to line up.
+          Anchored to the top so headroom is trimmed, never the face. */}
+      <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-hairline bg-slate-100 shadow-soft transition-shadow duration-500 group-hover:shadow-raised">
         <Image
           src={m.img}
           alt={`${m.name} — ${m.role}`}
-          width={480}
-          height={560}
-          unoptimized
-          className="h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+          fill
+          sizes="(max-width: 640px) 240px, 270px"
+          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
         />
         <div className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-ink/85 via-ink/45 to-transparent p-4 pt-10 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
           <a
-            href="#"
+            href={m.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label={`${m.name} on LinkedIn`}
             className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-amber text-ink transition-transform duration-300 hover:scale-110"
           >
@@ -144,8 +187,8 @@ export default function Team() {
             <span className="text-amber">every offer letter.</span>
           </h2>
           <p data-team-head className="mx-auto mt-5 max-w-xl text-lg text-muted">
-            Recruiters, coaches, and account leads — most of whom were once
-            candidates on the other side of the desk.
+            The leadership, advisors, and recruiting desk behind every Kodelock
+            placement.
           </p>
         </div>
       </div>

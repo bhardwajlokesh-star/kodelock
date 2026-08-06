@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Linkedin, Youtube, Mail, Instagram } from "lucide-react";
-import { CONTACT_EMAIL, SOCIALS } from "@/lib/contact";
+import { Linkedin, Youtube, Mail, Instagram, MapPin } from "lucide-react";
+import { ADDRESS, CONTACT_EMAIL, SOCIALS } from "@/lib/contact";
 
 // `href: "#"` entries are still placeholders awaiting a destination.
 const columns = [
@@ -63,6 +63,19 @@ export default function Footer() {
                 Connecting talent with opportunity. Helping businesses hire smarter and
                 professionals grow faster across the U.S.
               </p>
+              <a
+                href={ADDRESS.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 flex items-start gap-2.5 text-sm leading-relaxed text-cream/70 transition-colors hover:text-amber"
+              >
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber" strokeWidth={2} />
+                <span>
+                  {ADDRESS.line1}
+                  <br />
+                  {ADDRESS.line2}
+                </span>
+              </a>
               <div className="mt-6 flex flex-wrap gap-3">
                 {socials.map((s) => {
                   const Icon = s.icon;
