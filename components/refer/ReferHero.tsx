@@ -147,14 +147,20 @@ export default function ReferHero() {
             {LINES.map((line, li) => (
               <span key={li} className="block">
                 {line.map((w, wi) => (
-                  <span key={wi} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-                    <span
-                      data-word
-                      className={`inline-block will-change-transform ${w.amber ? "text-amber" : ""}`}
-                    >
-                      {w.t}
-                      {wi < line.length - 1 ? " " : ""}
+                  /* The space has to live between the mask wrappers, not
+                     inside them: trailing whitespace at the end of an
+                     overflow-hidden inline-block is stripped, which is why
+                     the headline read "Referfriends." at every width. */
+                  <span key={wi}>
+                    <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+                      <span
+                        data-word
+                        className={`inline-block will-change-transform ${w.amber ? "text-amber" : ""}`}
+                      >
+                        {w.t}
+                      </span>
                     </span>
+                    {wi < line.length - 1 ? " " : ""}
                   </span>
                 ))}
               </span>
@@ -238,7 +244,7 @@ export default function ReferHero() {
             {/* PAID stamp slams in after the rows */}
             <span
               data-paid-stamp
-              className="mono pointer-events-none absolute right-6 top-[44%] -rotate-12 rounded-md border-2 border-amber px-3 py-1 text-sm font-bold uppercase tracking-[0.2em] text-amber"
+              className="mono pointer-events-none absolute right-6 top-[44%] hidden -rotate-12 rounded-md border-2 border-amber px-3 py-1 text-sm font-bold uppercase tracking-[0.2em] text-amber sm:block"
             >
               Paid
             </span>
@@ -247,7 +253,7 @@ export default function ReferHero() {
           {/* satellite chips */}
           <div
             data-float-card
-            className="absolute -left-6 -top-5 rounded-2xl border border-cream/10 bg-ink px-4 py-3 shadow-raised md:-left-10"
+            className="absolute -left-6 -top-5 hidden rounded-2xl border border-cream/10 bg-ink px-4 py-3 shadow-raised sm:block md:-left-10"
           >
             <p className="flex items-center gap-2 text-sm font-semibold text-cream">
               <PartyPopper className="h-4 w-4 text-amber" />
@@ -258,7 +264,7 @@ export default function ReferHero() {
 
           <div
             data-float-card
-            className="absolute -bottom-5 -right-4 rounded-2xl border border-cream/10 bg-ink px-4 py-3 shadow-raised md:-right-8"
+            className="absolute -bottom-5 -right-4 hidden rounded-2xl border border-cream/10 bg-ink px-4 py-3 shadow-raised sm:block md:-right-8"
           >
             <p className="mono text-[11px] uppercase tracking-[0.16em] text-amber">No cap</p>
             <p className="mt-0.5 text-sm font-semibold text-cream">Refer 5, earn 5×</p>

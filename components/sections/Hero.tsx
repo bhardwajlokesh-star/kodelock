@@ -313,16 +313,18 @@ export default function Hero() {
             transition={{ duration: 0.6, ease: EASE, delay: 0.9 }}
             className="mt-7 w-full max-w-xl rounded-3xl border border-white/70 bg-white/64 p-4 shadow-soft backdrop-blur-xl"
           >
-            <div className="flex items-center justify-between gap-3">
-              <div className="min-w-0">
+            {/* Stacked on phones so the role name gets the full width — beside
+                the match badge it truncated to "Senior Frontend Engi…". */}
+            <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+              <div className="order-2 min-w-0 sm:order-1">
                 <p className="mono text-[11px] uppercase tracking-[0.18em] text-slate-500">
                   Explore role tracks
                 </p>
-                <p className="mt-1 truncate text-sm font-semibold text-ink">
+                <p className="mt-1 text-sm font-semibold text-ink sm:truncate">
                   {activeTrack.candidate.role}
                 </p>
               </div>
-              <span className="shrink-0 rounded-full bg-amber-soft px-3 py-1 text-xs font-semibold text-ink">
+              <span className="order-1 shrink-0 rounded-full bg-amber-soft px-3 py-1 text-xs font-semibold text-ink sm:order-2">
                 {activeTrack.candidate.match} profile match
               </span>
             </div>
@@ -400,8 +402,12 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* ---- constellation scene ---- */}
-        <motion.div style={{ y: sceneY }} className="relative">
+        {/* ---- constellation scene ----
+             Hidden below sm: the scene is a fixed-size hub-and-spoke layout,
+             and squeezed into ~342px the logo tiles clip off the right edge
+             and the candidate card truncates its own name and role. The copy
+             column carries the hero on phones instead. Unchanged from sm up. */}
+        <motion.div style={{ y: sceneY }} className="relative hidden sm:block">
           <Constellation mvX={smx} mvY={smy} reduced={!!reduce} candidate={activeTrack.candidate} />
         </motion.div>
       </div>

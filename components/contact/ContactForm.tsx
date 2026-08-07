@@ -31,7 +31,7 @@ const infoCards = [
 ];
 
 const inputClass =
-  "w-full rounded-2xl border border-hairline bg-cream/60 px-5 py-4 text-[15px] text-ink placeholder:text-ink/35 outline-none transition-all duration-300 focus:border-amber focus:bg-white focus:shadow-glow";
+  "w-full min-w-0 rounded-2xl border border-hairline bg-cream/60 px-5 py-4 text-[15px] text-ink placeholder:text-ink/35 outline-none transition-all duration-300 focus:border-amber focus:bg-white focus:shadow-glow";
 
 export default function ContactForm() {
   const scope = useRef<HTMLElement>(null);
@@ -93,7 +93,7 @@ export default function ContactForm() {
     <section ref={scope} id="connect" className="relative py-16 md:py-24">
       <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         {/* left — pitch + info cards */}
-        <div>
+        <div className="min-w-0">
           <span data-connect-reveal className="eyebrow">
             You can reach us anytime
           </span>
@@ -116,10 +116,14 @@ export default function ContactForm() {
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-soft text-amber transition-colors duration-300 group-hover:bg-amber group-hover:text-ink">
                     <Icon className="h-5 w-5" strokeWidth={2} />
                   </span>
-                  <div>
+                  {/* min-w-0 + break-words: the email address is one long
+                      unbreakable token and was setting a ~341px min-width on
+                      this column, pushing the whole page wider than a 320px
+                      phone. */}
+                  <div className="min-w-0">
                     <p className="font-bold text-ink">{card.title}</p>
                     {card.lines.map((l) => (
-                      <p key={l} className="mt-0.5 text-sm text-muted">
+                      <p key={l} className="mt-0.5 [overflow-wrap:anywhere] text-sm text-muted">
                         {l}
                       </p>
                     ))}
@@ -153,7 +157,7 @@ export default function ContactForm() {
         <form
           data-connect-form
           onSubmit={onSubmit}
-          className="relative overflow-hidden rounded-[2rem] border border-hairline bg-white p-7 shadow-raised md:p-10"
+          className="relative min-w-0 overflow-hidden rounded-[2rem] border border-hairline bg-white p-7 shadow-raised md:p-10"
         >
           <div
             aria-hidden
@@ -187,7 +191,7 @@ export default function ContactForm() {
             })}
           </div>
 
-          <div className="mt-7 grid gap-5 sm:grid-cols-2">
+          <div className="mt-7 grid gap-5 [&>*]:min-w-0 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label htmlFor="c-name" className="mb-2 block text-sm font-semibold text-ink">
                 Full name

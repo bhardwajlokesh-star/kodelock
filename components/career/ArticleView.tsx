@@ -14,7 +14,11 @@ export default function ArticleView({ post }: { post: Post }) {
   const author = getTeamMember(post.author);
 
   return (
-    <article className="relative pb-24 pt-36 md:pt-44">
+    /* overflow-x-clip: the ambient glow below is a fixed 760px wide, so on a
+       phone it widened the document and gave the whole page a horizontal
+       scroll. Clipping only the x-axis keeps the glow's intentional bleed
+       above the article, and changes nothing at laptop width where it fits. */
+    <article className="relative overflow-x-clip pb-24 pt-36 md:pt-44">
       {/* warm ambient background */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-1/2 top-[-10%] h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(251,229,201,0.8),rgba(248,245,241,0))] blur-2xl" />
