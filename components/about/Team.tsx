@@ -41,6 +41,7 @@ function MemberCard({ m }: { m: (typeof members)[number] }) {
           src={m.img}
           alt={`${m.name} — ${m.role}`}
           fill
+          quality={92}
           sizes="(max-width: 640px) 240px, 270px"
           className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
         />
