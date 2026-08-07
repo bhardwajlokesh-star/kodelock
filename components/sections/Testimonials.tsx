@@ -14,22 +14,25 @@ const testimonials = [
     rating: 4.9,
     quote:
       "Helping businesses hire smarter and professionals grow faster — that's the whole reason Kodelock exists.",
-    photo: "/Images/Reviews/krishna.png",
+    // Shares the about-page portrait, so a new photo only has to be dropped
+    // into /Images/team once and both pages pick it up.
+    photo: "/Images/team/krishna-b.png",
   },
   {
-    name: "Kunal Sharma",
-    role: "Bench Sales Recruiter, Kodelock Technologies",
-    rating: 4.8,
-    quote:
-      "Bridging exceptional talent and business success through strategic, people-first recruitment.",
-    photo: "/Images/Reviews/kunal.png",
-  },
-  {
-    name: "Vaibhav Kumar",
-    role: "Bench Sales Recruiter, Kodelock Technologies",
+    name: "Gopal Prasad Rao",
+    role: "Co-founder, Kodelock Technologies",
     rating: 5.0,
-    quote: "Turning hiring challenges into success stories, one placement at a time.",
-    photo: "/Images/Reviews/vaibhav.png",
+    quote:
+      "Employers stay with us because we send people who are ready on day one — not CVs that look good on paper.",
+    photo: "/Images/team/gopal-prasad-rao.png",
+  },
+  {
+    name: "Harsh Bhatt",
+    role: "Managing Director, Kodelock Technologies",
+    rating: 4.9,
+    quote:
+      "Every placement runs the same track: position the profile honestly, prepare properly, and negotiate the offer in full.",
+    photo: "/Images/team/harsh-bhatt.png",
   },
 ];
 
@@ -89,6 +92,7 @@ function ReviewCard({ t, reduced }: { t: (typeof testimonials)[number]; reduced:
             src={t.photo}
             alt={t.name}
             fill
+            quality={92}
             sizes="(max-width: 768px) 100vw, 33vw"
             className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
           />
