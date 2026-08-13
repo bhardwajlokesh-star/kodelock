@@ -1,10 +1,15 @@
 RewriteEngine On
 
-# Serve the generated .html file when a clean URL is requested
+# Clean URL directories
+DirectoryIndex index.html
+
+# Redirect /insights to /insights/
+RewriteRule ^insights$ /insights/ [R=301,L]
+
+# Serve generated HTML for other clean URLs
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.+?)/?$ $1.html [L]
 
-# Serve the custom 404 page
 ErrorDocument 404 /404.html
