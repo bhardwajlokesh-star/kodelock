@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Serve the generated .html file when a clean URL is requested
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+# Serve the custom 404 page
+ErrorDocument 404 /404.html
